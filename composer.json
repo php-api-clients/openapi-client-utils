@@ -9,11 +9,11 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "api-clients/contracts": "^0.1"
+        "php": "^8.4"
     },
     "require-dev": {
-        "wyrihaximus/async-test-utilities": "^8"
+        "wyrihaximus/async-test-utilities": "^14.10.0",
+        "wyrihaximus/makefiles": "^0.16.4"
     },
     "autoload": {
         "psr-4": {
@@ -27,20 +27,31 @@
     },
     "config": {
         "allow-plugins": {
+            "composer/package-versions-deprecated": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
+            "drupol/composer-packages": true,
             "ergebnis/composer-normalize": true,
-            "infection/extension-installer": true
+            "icanhazstring/composer-unused": true,
+            "infection/extension-installer": true,
+            "mindplay/composer-locator": true,
+            "phpstan/extension-installer": true,
+            "wyrihaximus/composer-update-bin-autoload-path": true,
+            "wyrihaximus/makefiles": true,
+            "wyrihaximus/test-utilities": true
         },
         "platform": {
-            "php": "8.2.13"
-        }
+            "php": "8.4.13"
+        },
+        "sort-packages": true
     },
     "scripts": {
         "post-install-cmd": [
-            "composer normalize"
+            "composer normalize",
+            "make on-install-or-update || true"
         ],
         "post-update-cmd": [
-            "composer normalize"
+            "composer normalize",
+            "make on-install-or-update || true"
         ]
     }
 }
