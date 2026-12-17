@@ -1,2 +1,2 @@
 # openapi-client-utils
-Common utils for generated OpenAPI clients
+Common utilities for generated OpenAPI clients
